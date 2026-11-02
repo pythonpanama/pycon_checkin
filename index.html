@@ -4,89 +4,172 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0A2A73">
     <title>Check-in PyCon Panamá 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        /* Paleta PyCon Panamá 2026 */
         :root {
-            --fondo: #0f172a;
-            --panel: #1e293b;
-            --borde: #334155;
-            --texto: #f8fafc;
-            --texto-2: #cbd5e1;
-            --acento: #38bdf8;
-            --verde: #16a34a;
-            --ambar: #d97706;
-            --rojo: #dc2626;
+            --noche: #0A2A73;
+            --abismo: #061a4d;
+            --electrico: #0049FF;
+            --celeste: #00A1FF;
+            --celeste-claro: #D0EEFF;
+            --amarillo: #FFCF00;
+            --naranja: #FF9A00;
+            --panel: rgba(255, 255, 255, .07);
+            --borde: rgba(208, 238, 255, .18);
+            --texto: #ffffff;
+            --texto-2: #b9d8f5;
+            --verde: #00b86b;
+            --rojo: #e8364a;
         }
         * { box-sizing: border-box; }
-        html, body { margin: 0; background: var(--fondo); color: var(--texto); }
+        html { background: var(--abismo); }
+        html, body { margin: 0; color: var(--texto); }
         body {
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            font-size: 17px;
-            line-height: 1.4;
+            font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.45;
             min-height: 100dvh;
-            padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px);
+            padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);
+            background:
+                radial-gradient(120% 60% at 100% 0%, rgba(0, 161, 255, .35), transparent 60%),
+                radial-gradient(90% 50% at 0% 100%, rgba(0, 73, 255, .45), transparent 65%),
+                linear-gradient(180deg, var(--noche), var(--abismo));
+            background-attachment: fixed;
+        }
+        /* Rejilla sutil de fondo */
+        body::before {
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+            background-image:
+                linear-gradient(rgba(208, 238, 255, .05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(208, 238, 255, .05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(180deg, #000, transparent 70%);
         }
         [hidden] { display: none !important; }
-        header {
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            padding: 14px 0;
-        }
-        header h1 { font-size: 1.05rem; margin: 0; }
-        header small { color: var(--texto-2); display: block; font-weight: 400; }
         main { max-width: 520px; margin: 0 auto; }
-        .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; }
-        label { display: block; font-weight: 600; margin: 12px 0 6px; }
+
+        header { padding: 22px 0 18px; }
+        .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .logo { height: 46px; width: auto; display: block; }
+        header h1 {
+            margin: 18px 0 0; font-size: 1.6rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1;
+        }
+        header h1 .chip {
+            display: inline-block; vertical-align: middle; margin-left: 6px;
+            font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--noche); background: linear-gradient(90deg, var(--amarillo), var(--naranja));
+            padding: 5px 9px; border-radius: 999px;
+        }
+        header small { color: var(--texto-2); display: block; font-weight: 500; font-size: .85rem; margin-top: 6px; letter-spacing: 0; }
+        .franja {
+            height: 4px; border-radius: 4px; margin-top: 16px;
+            background: linear-gradient(90deg, var(--amarillo), var(--naranja) 30%, var(--celeste) 65%, var(--electrico));
+        }
+
+        .panel {
+            background: var(--panel); border: 1px solid var(--borde); border-radius: 20px; padding: 22px;
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .55);
+        }
+        .panel h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; }
+        .panel .sub { margin: 0 0 8px; color: var(--texto-2); font-size: .92rem; }
+        label { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--celeste-claro); margin: 16px 0 8px; }
         input {
-            width: 100%; font: inherit; color: var(--texto); background: var(--fondo);
-            border: 1px solid var(--borde); border-radius: 10px; padding: 14px;
+            width: 100%; font: inherit; font-weight: 500; color: var(--texto); background: rgba(6, 26, 77, .6);
+            border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px;
+            transition: border-color .15s, box-shadow .15s;
         }
-        input:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+        input::placeholder { color: rgba(185, 216, 245, .55); }
+        input:focus { outline: none; border-color: var(--celeste); box-shadow: 0 0 0 4px rgba(0, 161, 255, .25); }
         button {
-            font: inherit; font-weight: 700; border: 0; border-radius: 10px; cursor: pointer;
-            padding: 14px 16px; background: var(--acento); color: #0b1220;
+            font: inherit; font-weight: 800; border: 0; border-radius: 12px; cursor: pointer;
+            padding: 14px 18px; color: var(--noche);
+            background: linear-gradient(135deg, var(--amarillo), var(--naranja));
+            box-shadow: 0 8px 22px -8px rgba(255, 154, 0, .7);
+            transition: transform .1s, filter .15s;
         }
-        button.secundario { background: transparent; color: var(--texto-2); border: 1px solid var(--borde); padding: 8px 12px; font-weight: 600; }
+        button:hover { filter: brightness(1.05); }
+        button:active { transform: scale(.98); }
+        button.secundario {
+            background: rgba(255, 255, 255, .08); color: var(--texto); border: 1px solid var(--borde);
+            padding: 9px 14px; font-weight: 700; box-shadow: none; font-size: .9rem;
+        }
         button:disabled { opacity: .6; cursor: wait; }
-        .ancho { width: 100%; margin-top: 18px; }
-        .error { color: #fca5a5; min-height: 1.4em; margin: 10px 0 0; }
-        .pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-        .pestanas button { background: var(--panel); color: var(--texto-2); border: 1px solid var(--borde); }
-        .pestanas button[aria-selected="true"] { background: var(--acento); color: #0b1220; border-color: var(--acento); }
-        #lector { width: 100%; border-radius: 14px; overflow: hidden; background: #000; min-height: 260px; }
-        #lector video { width: 100% !important; height: auto !important; }
-        .ayuda { color: var(--texto-2); font-size: .92rem; margin: 10px 0 0; }
-        .resultado {
-            border-radius: 14px; padding: 22px 18px; margin-top: 14px; text-align: center;
-            font-weight: 700;
+        .ancho { width: 100%; margin-top: 22px; font-size: 1.05rem; }
+        .error { color: #ffb3bd; min-height: 1.4em; margin: 12px 0 0; font-weight: 600; font-size: .92rem; }
+
+        .pestanas {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 14px; padding: 4px;
+            background: rgba(6, 26, 77, .55); border: 1px solid var(--borde); border-radius: 14px;
         }
-        .resultado .grande { font-size: 1.5rem; display: block; margin-bottom: 4px; }
-        .resultado .nota { font-weight: 500; display: block; margin-top: 8px; font-size: .95rem; }
-        .resultado.nuevo { background: var(--verde); }
-        .resultado.repetido { background: var(--ambar); }
-        .resultado.no_valido, .resultado.fallo { background: var(--rojo); }
-        ul.lista { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+        .pestanas button { background: transparent; color: var(--texto-2); box-shadow: none; border-radius: 10px; padding: 12px; }
+        .pestanas button[aria-selected="true"] {
+            background: linear-gradient(135deg, var(--electrico), var(--celeste)); color: #fff;
+            box-shadow: 0 6px 18px -6px rgba(0, 161, 255, .8);
+        }
+
+        #panelEscanear { position: relative; }
+        #lector {
+            width: 100%; border-radius: 20px; overflow: hidden; background: #000; min-height: 280px;
+            border: 2px solid transparent;
+            background-image: linear-gradient(#000, #000), linear-gradient(135deg, var(--amarillo), var(--celeste), var(--electrico));
+            background-origin: border-box; background-clip: padding-box, border-box;
+            box-shadow: 0 20px 50px -18px rgba(0, 73, 255, .8);
+        }
+        #lector video { width: 100% !important; height: auto !important; display: block; }
+        .ayuda { color: var(--texto-2); font-size: .92rem; margin: 12px 0 0; text-align: center; }
+
+        .resultado {
+            border-radius: 20px; padding: 26px 20px; margin-top: 16px; text-align: center;
+            font-weight: 700; font-size: 1.05rem; box-shadow: 0 20px 50px -18px rgba(0, 0, 0, .6);
+            animation: entra .28s cubic-bezier(.2, .9, .3, 1.3);
+        }
+        @keyframes entra { from { transform: translateY(10px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+        .resultado .grande { font-size: 1.9rem; font-weight: 900; letter-spacing: -.02em; display: block; margin-bottom: 6px; }
+        .resultado .nota { font-weight: 500; display: block; margin-top: 10px; font-size: .95rem; opacity: .95; }
+        .resultado.nuevo { background: linear-gradient(135deg, #00c774, #00935a); }
+        .resultado.repetido { background: linear-gradient(135deg, var(--amarillo), var(--naranja)); color: var(--noche); }
+        .resultado.no_valido, .resultado.fallo { background: linear-gradient(135deg, #ff4d61, #c21f37); }
+
+        ul.lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
         ul.lista li {
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; padding: 12px;
+            background: rgba(6, 26, 77, .55); border: 1px solid var(--borde); border-radius: 14px; padding: 12px 14px;
         }
         ul.lista .persona { min-width: 0; }
-        ul.lista .persona strong { display: block; overflow-wrap: anywhere; }
-        ul.lista .persona span { color: var(--texto-2); font-size: .9rem; overflow-wrap: anywhere; }
-        ul.lista .ya { color: #fcd34d; font-weight: 700; white-space: nowrap; font-size: .95rem; }
-        ul.lista button { white-space: nowrap; padding: 10px 12px; }
+        ul.lista .persona strong { display: block; overflow-wrap: anywhere; font-weight: 700; }
+        ul.lista .persona span { color: var(--texto-2); font-size: .85rem; overflow-wrap: anywhere; }
+        ul.lista .ya {
+            color: var(--amarillo); font-weight: 800; white-space: nowrap; font-size: .8rem;
+            background: rgba(255, 207, 0, .12); border: 1px solid rgba(255, 207, 0, .35); padding: 6px 10px; border-radius: 999px;
+        }
+        ul.lista button { white-space: nowrap; padding: 10px 14px; font-size: .9rem; }
+
+        footer { text-align: center; color: var(--texto-2); font-size: .78rem; margin-top: 28px; opacity: .8; }
+        footer b { color: var(--amarillo); font-weight: 800; }
     </style>
 </head>
 <body>
 <main>
     <header>
-        <h1>Check-in PyCon Panamá 2026<small id="quien"></small></h1>
-        <button id="btnSalir" class="secundario" type="button" hidden>Salir</button>
+        <div class="barra">
+            <img class="logo" src="img/logo-pycon-2026-blanco.png" alt="PyCon Panamá 2026">
+            <button id="btnSalir" class="secundario" type="button" hidden>Salir</button>
+        </div>
+        <h1>Check-in <span class="chip">Voluntariado</span><small id="quien"></small></h1>
+        <div class="franja"></div>
     </header>
 
     <!-- Inicio de sesión -->
     <section id="vistaLogin" class="panel" hidden>
         <form id="formLogin">
+            <h2>¡Hola, equipo de voluntariado! 👋</h2>
+            <p class="sub">Entra con tu cuenta para registrar la llegada de las personas asistentes.</p>
             <label for="email">Correo</label>
             <input id="email" type="email" autocomplete="username" required>
             <label for="password">Contraseña</label>
@@ -117,6 +200,8 @@
 
         <div id="resultado" class="resultado" role="status" aria-live="assertive" hidden></div>
     </section>
+
+    <footer>Hecho con <b>Python</b> por la comunidad · Python Panamá</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>

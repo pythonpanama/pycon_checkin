@@ -31,6 +31,11 @@ Reducir el tiempo de entrada por persona y la dependencia de celulares de volunt
 | 5. Piloto | Prueba en un meetup de Python Panamá | Tasa de error < 1 % |
 
 ```mermaid
+---
+config:
+  gantt:
+    useWidth: 1000
+---
 gantt
     title Cronograma propuesto
     dateFormat YYYY-MM-DD
